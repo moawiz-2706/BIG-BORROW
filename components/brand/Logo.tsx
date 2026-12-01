@@ -22,7 +22,7 @@ export function Logo({
   const big = tone === "dark" ? "#D4FF3A" : "#141414";
   return (
     <svg
-      viewBox="0 0 520 96"
+      viewBox="0 0 606 96"
       role="img"
       aria-label={title}
       className={cn("h-auto", className)}

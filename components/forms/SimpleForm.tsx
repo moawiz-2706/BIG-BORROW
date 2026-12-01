@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { ErrorSummary, SelectField, TextArea, TextField } from "@/components/ui/Field";
 import { Turnstile } from "@/components/enquiry/Turnstile";
@@ -119,9 +120,9 @@ export function SimpleForm({
         )}
         <p className="text-sm text-off-white/70">
           We&apos;ll only use these details to reply to you. See our{" "}
-          <a href="/legal/privacy" className="underline underline-offset-2">
+          <Link href="/legal/privacy" className="underline underline-offset-2">
             privacy notice
-          </a>
+          </Link>
           .
         </p>
         <button

@@ -67,9 +67,9 @@ export function Header() {
         scrolled || open !== null || mobileOpen ? "border-rule bg-ink/95 backdrop-blur-md" : "border-transparent bg-ink",
       )}
     >
-      <div className="container-page flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link href="/" className="shrink-0" aria-label="The Big Borrow — home">
-          <Logo className="w-[160px] md:w-[180px]" title="The Big Borrow" />
+      <div className="container-page flex h-16 items-center justify-between gap-3 md:h-20 md:gap-6">
+        <Link href="/" className="min-w-0 shrink" aria-label="The Big Borrow — home">
+          <Logo className="w-[140px] sm:w-[160px] md:w-[180px]" title="The Big Borrow" />
         </Link>
 
         <nav ref={navRef} aria-label="Main" className="hidden lg:block" onMouseLeave={hoverClose}>
@@ -138,10 +138,10 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Link
             href="/enquire"
-            className="inline-flex h-11 items-center bg-lime px-5 font-[family-name:var(--font-display)] text-sm font-extrabold tracking-[0.04em] text-ink uppercase transition-colors hover:bg-off-white"
+            className="inline-flex h-11 items-center bg-lime px-4 sm:px-5 font-[family-name:var(--font-display)] text-sm font-extrabold tracking-[0.04em] text-ink uppercase transition-colors hover:bg-off-white"
           >
             Enquire
           </Link>
