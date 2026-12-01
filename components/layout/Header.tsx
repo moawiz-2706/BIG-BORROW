@@ -64,9 +64,21 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-300",
-        scrolled || open !== null || mobileOpen ? "border-rule bg-ink/95 backdrop-blur-md" : "border-transparent bg-ink",
+        scrolled || open !== null || mobileOpen ? "border-rule" : "border-transparent",
       )}
     >
+      {/*
+        Background + blur live on their own layer. A backdrop-filter on <header> itself
+        would make it the containing block for the position:fixed mobile menu, collapsing
+        the menu to the header's height.
+      */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10 transition-colors duration-300",
+          scrolled || open !== null || mobileOpen ? "bg-ink/95 backdrop-blur-md" : "bg-ink",
+        )}
+      />
       <div className="container-page flex h-16 items-center justify-between gap-3 md:h-20 md:gap-6">
         <Link href="/" className="min-w-0 shrink" aria-label="The Big Borrow — home">
           <Logo className="block w-[140px] max-w-full sm:w-[160px] md:w-[180px]" title="The Big Borrow" />
@@ -170,7 +182,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-ink lg:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto overscroll-contain bg-ink md:top-20 lg:hidden"
           >
             <div className="container-page pt-4 pb-16">
               {mainNav.map((group, i) => (
