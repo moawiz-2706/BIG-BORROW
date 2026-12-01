@@ -26,7 +26,7 @@ export function DebtIsATool() {
       <div className="container-page">
         <SectionLabel n="05">the part nobody explains</SectionLabel>
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <RevealLines id="debt-title" className="display text-display-lg lg:col-span-7" lines={["Debt is a tool.", "Use it like one."]} />
+          <RevealLines id="debt-title" className="display text-display-md lg:col-span-7" lines={["Debt is a tool.", "Use it like one."]} />
           <p className="self-end text-lede text-off-white/80 lg:col-span-5">
             Used well, borrowing lets a company do more with the capital it has. Used badly, it erodes the equity it
             already built. The difference is usually planning.

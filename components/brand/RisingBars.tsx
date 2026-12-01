@@ -1,12 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { cn } from "@/lib/cn";
 
 /**
  * The Rising Bars — 3 to 5 flat bars stepping upward. Always flat; lime or off-white.
- * Grows on scroll into view.
+ * Grows on scroll into view. The container (full size) is observed, not the bars,
+ * which start at zero height.
  */
+const bar: Variants = {
+  hidden: { scaleY: 0 },
+  show: (d: number) => ({ scaleY: 1, transition: { duration: 0.9, delay: d, ease: [0.22, 1, 0.36, 1] } }),
+};
+
 export function RisingBars({
   count = 4,
   tone = "lime",
@@ -22,18 +28,22 @@ export function RisingBars({
   const fill = tone === "lime" ? "bg-lime" : tone === "ink" ? "bg-ink" : "bg-off-white";
   const bars = Array.from({ length: count }, (_, i) => (i + 1) / count);
   return (
-    <div aria-hidden="true" className={cn("flex h-full items-end gap-[6%]", className)}>
+    <motion.div
+      aria-hidden="true"
+      className={cn("flex h-full items-end gap-[6%]", className)}
+      initial={reduce ? false : "hidden"}
+      whileInView="show"
+      viewport={{ once: true, amount: 0.3 }}
+    >
       {bars.map((h, i) => (
         <motion.span
           key={i}
           className={cn("block flex-1 origin-bottom", fill)}
           style={{ height: `${Math.round(h * 100)}%` }}
-          initial={reduce ? false : { scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          transition={{ duration: 0.9, delay: delay + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+          variants={bar}
+          custom={delay + i * 0.09}
         />
       ))}
-    </div>
+    </motion.div>
   );
 }

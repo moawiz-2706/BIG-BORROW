@@ -27,7 +27,7 @@ export function OpenByDesign() {
           open by design
         </SectionLabel>
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <RevealLines id="open-title" className="display text-display-lg lg:col-span-7" lines={["Nothing moves", "until you know", "who and how."]} />
+          <RevealLines id="open-title" className="display text-display-md lg:col-span-7" lines={["Nothing moves", "until you know", "who and how."]} />
           <p className="self-end text-lede text-ink/80 lg:col-span-5">
             Before any of your details reach a brokerage, you&apos;ll know which brokerage, what we&apos;re paid and how your
             data is shared. That step is never skipped.
