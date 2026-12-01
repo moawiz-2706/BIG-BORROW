@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "pnpm compliance-lint",
+    "prebuild": "node --experimental-strip-types scripts/compliance-lint.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -13,7 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "compliance-lint": "node scripts/compliance-lint.ts",
+    "compliance-lint": "node --experimental-strip-types scripts/compliance-lint.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm compliance-lint && pnpm build"
   },
   "dependencies": {
@@ -44,5 +44,8 @@
     "tsx": "^4.20.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
   poweredByHeader: false,
   reactStrictMode: true,
+  // ESLint runs as its own step (pnpm lint); don't let a style rule block a deploy.
+  eslint: { ignoreDuringBuilds: true },
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
