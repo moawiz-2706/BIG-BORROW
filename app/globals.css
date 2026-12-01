@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   The Big Borrow — design tokens (Brand Book 2026, v0.1)
+   70% ink · 20% off-white · 10% lime. One accent per layout.
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #141414;
+  --color-ink-2: #1b1b1b;
+  --color-off-white: #f3f0e8;
+  --color-lime: #d4ff3a;
+  --color-slate: #2b2e34;
+  --color-stone: #bdb6a8;
+  --color-cobalt: #3d63ff;
+  --color-cobalt-tint: #7d96ff;
+  --color-coral: #ff7a59;
+  --color-muted: #a39d92; /* stone darkened for small text on ink, 7:1 */
+  --color-rule: #34363b;
+
+  --color-cat-bridging: #d4ff3a;
+  --color-cat-development: #7d96ff;
+  --color-cat-commercial: #ff7a59;
+  --color-cat-btl: #6fd3ff;
+  --color-cat-business: #e2c79a;
+
+  --font-display: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-display-xl: clamp(3rem, 1.2rem + 7.6vw, 8.5rem);
+  --text-display-xl--line-height: 0.88;
+  --text-display-lg: clamp(2.5rem, 1.3rem + 5vw, 6rem);
+  --text-display-lg--line-height: 0.9;
+  --text-display-md: clamp(2rem, 1.3rem + 3vw, 4rem);
+  --text-display-md--line-height: 0.92;
+  --text-display-sm: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  --text-display-sm--line-height: 1;
+  --text-lede: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  --text-lede--line-height: 1.5;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 48s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes reveal-up {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-off-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* On light sections lime outline would fail contrast; use ink. */
+  .surface-light :focus-visible {
+    outline-color: var(--color-ink);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+  }
+  .container-page {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
+  }
+  .section-y {
+    padding-block: clamp(4rem, 2.5rem + 6vw, 10rem);
+  }
+  .prose-brand {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    max-width: 42rem;
+  }
+  .prose-brand > * + * { margin-top: 1.25em; }
+  .prose-brand h2 {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: var(--text-display-sm);
+    line-height: 1;
+    margin-top: 2.5em;
+    letter-spacing: -0.01em;
+  }
+  .prose-brand h3 {
+    font-weight: 800;
+    font-size: 1.25rem;
+    margin-top: 2em;
+  }
+  .prose-brand ul { list-style: none; padding: 0; }
+  .prose-brand ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .prose-brand ul > li + li { margin-top: 0.5em; }
+  .prose-brand ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.6rem;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .prose-brand ol { list-style: decimal-leading-zero; padding-left: 2rem; }
+  .prose-brand ol > li::marker { font-family: var(--font-mono); font-size: 0.85em; }
+  .prose-brand a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  .prose-brand a:hover { text-decoration-thickness: 2px; }
+  .prose-brand strong { font-weight: 600; }
+  .prose-brand blockquote {
+    border-left: 2px solid currentColor;
+    padding-left: 1.25rem;
+    opacity: 0.9;
+  }
+  .prose-brand table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .prose-brand th, .prose-brand td {
+    text-align: left;
+    padding: 0.6rem 0.75rem 0.6rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: top;
+  }
+  .prose-brand th { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; text-transform: lowercase; }
+
+  .placeholder-flag {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    background: repeating-linear-gradient(-45deg, transparent 0 6px, rgb(255 122 89 / 0.12) 6px 12px);
+    outline: 1px dashed var(--color-coral);
+    padding: 0 0.3em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
