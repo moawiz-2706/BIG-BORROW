@@ -69,7 +69,7 @@ export function Header() {
     >
       <div className="container-page flex h-16 items-center justify-between gap-3 md:h-20 md:gap-6">
         <Link href="/" className="min-w-0 shrink" aria-label="The Big Borrow — home">
-          <Logo className="w-[140px] sm:w-[160px] md:w-[180px]" title="The Big Borrow" />
+          <Logo className="block w-[140px] max-w-full sm:w-[160px] md:w-[180px]" title="The Big Borrow" />
         </Link>
 
         <nav ref={navRef} aria-label="Main" className="hidden lg:block" onMouseLeave={hoverClose}>
